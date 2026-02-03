@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffe6ee,#fff);
+    font-family:Arial, Helvetica, sans-serif;
+    touch-action:none;
+}
+
+.center-text{
+    position:absolute;
+    top:28%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:2;
+    width:90%;
+}
+
+h1{
+    font-size:2.3rem;
+    color:#ff4d6d;
+    margin:0;
+}
+
+p{
+    margin-top:10px;
+    font-size:1.1rem;
+    color:#555;
+}
+
+.buttons{
+    margin-top:25px;
+    position:relative;
+    height:140px;
+}
+
+button{
+    padding:14px 28px;
+    font-size:1.1rem;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+#yesBtn{
+    background:#ff4d6d;
+    color:white;
+}
+
+#noBtn{
+    background:#ddd;
+    position:absolute;
+    left:140px;
+    top:0;
+}
+
+/* cute gif */
+#gif{
+    position:fixed;
+    width:90px;
+    pointer-events:none;
+    z-index:3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="center-text">
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>No escapes from your finger 👉</p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💘</button>
+        <button id="noBtn">No 😅</button>
+    </div>
+</div>
+
+<img
+    id="gif"
+    src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+    alt="cute gif"
+/>
+
+<script>
+/* ----------------------
+   Follow finger / mouse
+---------------------- */
+const gif = document.getElementById("gif");
+
+let x = window.innerWidth / 2;
+let y = window.innerHeight / 2;
+let targetX = x;
+let targetY = y;
+
+function setTarget(px, py){
+    targetX = px + 10;
+    targetY = py + 10;
+}
+
+// mouse
+document.addEventListener("mousemove", e=>{
+    setTarget(e.clientX, e.clientY);
+});
+
+// touch
+document.addEventListener("touchmove", e=>{
+    const t = e.touches[0];
+    setTarget(t.clientX, t.clientY);
+},{passive:true});
+
+function follow(){
+    x += (targetX - x) * 0.25;
+    y += (targetY - y) * 0.25;
+    gif.style.left = x + "px";
+    gif.style.top  = y + "px";
+    requestAnimationFrame(follow);
+}
+follow();
+
+
+/* ----------------------
+   NO button escapes
+---------------------- */
+const noBtn = document.getElementById("noBtn");
+
+function moveNo(){
+    const padding = 10;
+    const maxX = window.innerWidth  - noBtn.offsetWidth  - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const nx = Math.random() * maxX;
+    const ny = Math.random() * maxY;
+
+    noBtn.style.left = nx + "px";
+    noBtn.style.top  = ny + "px";
+}
+
+// desktop
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("mousemove", moveNo);
+
+// mobile
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("touchmove", moveNo);
+
+
+/* ----------------------
+   YES button
+---------------------- */
+document.getElementById("yesBtn").addEventListener("click", ()=>{
+    alert("Yaaay 💖 Best Valentine ever!");
+});
+</script>
+
+</body>
+</html>
